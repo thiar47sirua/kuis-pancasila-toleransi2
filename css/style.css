@@ -1,0 +1,197 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+/* SCREEN */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease;
+}
+
+.screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.screen.active {
+  opacity: 1;
+}
+
+/* START SCREEN */
+#start-screen {
+  background: linear-gradient(135deg, #3b82f6, #22c55e);
+  color: white;
+  text-align: center;
+}
+
+#start-screen h1 {
+  font-size: 2.5rem;
+}
+
+#start-screen h2 {
+  font-weight: normal;
+  margin-bottom: 30px;
+}
+
+#start-btn {
+  padding: 14px 30px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+/* GAME SCREEN */
+#game-screen {
+  justify-content: flex-start;
+  padding: 15px;
+  width: 100%;
+}
+
+.info {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.scoreboard {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.game-container {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  min-height: 420px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 8vw, 120px);
+  margin: 0 auto;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+/* ITEM (KOTAK) */
+.item {
+  background: white;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+
+  min-height: 100px;
+  height: 100px;
+
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.item img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.item p {
+  font-size: 13px;
+  line-height: 1.2;
+  max-height: 2.4em;
+  overflow: hidden;
+}
+
+/* STATE */
+.item.selected {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.correct {
+  border-color: #22c55e;
+  background: #ecfdf5;
+}
+
+.wrong {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.locked {
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* TOP BUTTONS POJOK KANAN ATAS */
+.top-buttons {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 10px;
+  z-index: 100;
+}
+
+.top-buttons .restart {
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.top-buttons .restart:hover {
+  background: #dc2626;
+}
+
+.top-buttons .fullscreen-btn {
+  background: #0ea5e9;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.top-buttons .fullscreen-btn:hover {
+  background: #0284c7;
+}
+
+/* SVG GARIS */
+#lines-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ANIMASI GARIS */
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}

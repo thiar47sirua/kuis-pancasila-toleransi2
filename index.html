@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kuis Toleransi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="start-screen" class="screen active">
+  <h1>Saatnya Bermain Games</h1>
+  <h2>Kuis Toleransi</h2>
+  <button id="start-btn">Mulai</button>
+</div>
+
+<div id="game-screen" class="screen hidden">
+
+  <!-- TOMBOL POJOK KANAN ATAS -->
+  <div class="top-buttons">
+    <button id="restart-btn" class="restart">Ulangi</button>
+    <button id="fullscreen-btn" class="fullscreen-btn">Mode Presentasi (Layar Penuh)</button>
+  </div>
+
+  <h3>Menjodohkan Sikap Toleransi</h3>
+  <p class="info">Klik kiri lalu klik pasangan di kanan</p>
+
+  <div class="scoreboard">Skor: <span id="score">0</span></div>
+
+  <div class="game-container" id="gameContainer">
+    <svg id="lines-svg"></svg>
+    <div class="column left" id="left"></div>
+    <div class="column right" id="right"></div>
+  </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="audio-click" src="audio/klik.mp3"></audio>
+<audio id="audio-correct" src="audio/benar.mp3"></audio>
+<audio id="audio-wrong" src="audio/salah.mp3"></audio>
+
+<script src="js/script.js"></script>
+</body>
+</html>
